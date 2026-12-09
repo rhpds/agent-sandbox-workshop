@@ -48,7 +48,7 @@ Now let's switch the agent-backend to use the `kata` warm pool instead of the `r
 
 [source,bash,role=execute]
 ----
-bash <(curl -sL https://raw.githubusercontent.com/esposem/llm-agent-sandbox-demo/main/06-security-demo/switch-to-kata.sh)
+bash <(curl -sL https://raw.githubusercontent.com/rhpds/agent-sandbox-workshop/refs/heads/main/llm-agent-sandbox-demo/06-security-demo/switch-to-kata.sh)
 ----
 
 This script patches the `agent-backend` deployment to change the `SANDBOX_NAMESPACE` environment variable from `runc-warmpool` to `kata-warmpool`. The agent-backend will now claim sandboxes from the Kata warm pool, meaning all code execution happens inside dedicated VMs.
@@ -98,7 +98,7 @@ If you want to switch back to the `runc` runtime to compare results again, run:
 
 [source,bash,role=execute]
 ----
-bash <(curl -sL https://raw.githubusercontent.com/esposem/llm-agent-sandbox-demo/main/06-security-demo/switch-to-runc.sh)
+bash <(curl -sL https://raw.githubusercontent.com/rhpds/agent-sandbox-workshop/refs/heads/main/llm-agent-sandbox-demo/06-security-demo/switch-to-runc.sh)
 ----
 
 == Summary
