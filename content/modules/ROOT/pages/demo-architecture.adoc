@@ -6,15 +6,15 @@ A `SandboxWarmPool` keeps sandboxes ready so execution starts in milliseconds. L
 
 The setup has three main components:
 
-* The **Chat UI** -- a web interface where you type prompts and see responses
-* The **AI model** -- an LLM exposing an OpenAI-compatible API (see xref:#llm-model[below])
-* The **agent harness** (`agent-backend`) -- a custom proxy that connects the UI with the AI model and provides the ability to run AI-generated code inside sandboxes
+* The **Chat UI**, a web interface where you type prompts and see responses
+* The **AI model**, an LLM exposing an OpenAI-compatible API (see xref:#llm-model[below])
+* The **agent harness** (`agent-backend`), a custom proxy that connects the UI with the AI model and provides the ability to run AI-generated code inside sandboxes
 
 == The Chat UI
 
 image::web-ui.png[Chat UI,800]
 
-The Chat UI is a simple web interface for chatting with the AI model. When the model returns code, a **Run** button appears next to the code block so you can execute it in a sandbox and check the result -- all from the same screen.
+The Chat UI is a simple web interface for chatting with the AI model. When the model returns code, a **Run** button appears next to the code block so you can execute it in a sandbox and check the result, all from the same screen.
 
 // RHDP workshop
 ifeval::["{azure_resource_group}" != "insert_your_rg_here"]
@@ -28,14 +28,14 @@ endif::[]
 
 // RHDP workshop
 ifeval::["{azure_resource_group}" != "insert_your_rg_here"]
-The LLM is already deployed and connected to the demo application. The model in use is **granite-3-2-8b-instruct**, an open-source model from IBM served via https://github.com/rh-aiservices-bu/llm-load-test/wiki/2.-Using-LiteMaaS[LiteMaaS, window=blank]. No additional configuration is needed -- you can start using the Chat UI right away.
+The LLM is already deployed and connected to the demo application. The model in use is **granite-3-2-8b-instruct**, an open-source model from IBM served via https://github.com/rh-aiservices-bu/llm-load-test/wiki/2.-Using-LiteMaaS[LiteMaaS, window=blank]. No additional configuration is needed, you can start using the Chat UI right away.
 endif::[]
 
 // Non-RHDP (self-serve from GitHub)
 ifeval::["{azure_resource_group}" == "insert_your_rg_here"]
 The demo application needs an LLM that exposes an **OpenAI-compatible API**. You have two options:
 
-. **Use any OpenAI-compatible endpoint** (recommended) -- set the following environment variables in the `agent-backend` Deployment:
+. **Use any OpenAI-compatible endpoint** (recommended), set the following environment variables in the `agent-backend` Deployment:
 +
 [source,yaml]
 ----
@@ -50,7 +50,7 @@ env:
 +
 This works with https://docs.vllm.ai/en/latest/[vLLM, window=blank], https://github.com/rh-aiservices-bu/llm-load-test/wiki/2.-Using-LiteMaaS[LiteMaaS, window=blank], https://docs.openshift.com/ai/latest/serving_models/overview-of-model-serving.html[OpenShift AI Model Serving, window=blank], or any provider that exposes an OpenAI-compatible `/v1/chat/completions` endpoint.
 
-. **Use Google Vertex AI** -- if `LLM_API_URL` is not set, the agent-backend falls back to the Vertex AI SDK using GCP credentials. See the https://github.com/esposem/llm-agent-sandbox-demo[demo repository README, window=blank] for details.
+. **Use Google Vertex AI**, if `LLM_API_URL` is not set, the agent-backend falls back to the Vertex AI SDK using GCP credentials. See the https://github.com/esposem/llm-agent-sandbox-demo[demo repository README, window=blank] for details.
 
 For more information on model configuration and deployment, refer to the https://github.com/esposem/llm-agent-sandbox-demo#changing-the-model[Changing the Model, window=blank] section in the demo repository.
 endif::[]
@@ -61,7 +61,7 @@ The agent harness (`agent-backend`) handles two paths: a plain chat query, and c
 
 === Flow 1: Agent query (no sandbox)
 
-When you type a question in the chat UI, the message goes through the agent-backend directly to the AI model and the response is streamed back. No sandbox is involved -- this is a simple chat interaction.
+When you type a question in the chat UI, the message goes through the agent-backend directly to the AI model and the response is streamed back. No sandbox is involved, this is a simple chat interaction.
 
 image::llm.png[Agent query flow,800]
 

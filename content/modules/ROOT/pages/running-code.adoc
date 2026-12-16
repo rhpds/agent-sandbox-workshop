@@ -76,7 +76,7 @@ Now let's ask the model to write some code. Type:
 Write Python code that generates 5 random excuses for being late to a meeting
 ----
 
-The model will generate a Python code block using `random` to pick from a list of excuses. Notice the **Run** button that appears next to the code block -- this is the sandbox execution feature.
+The model will generate a Python code block using `random` to pick from a list of excuses. Notice the **Run** button that appears next to the code block, this is the sandbox execution feature.
 
 Click **Run** to execute the code. Once it completes, you will se the output.
 
@@ -101,7 +101,7 @@ First, switch to the **Terminal** and check the current state of the warm pool p
 oc get pods -n runc-warmpool
 ----
 
-You should see 2 pods in `Running` state -- these are the pre-warmed sandboxes ready to go.
+You should see 2 pods in `Running` state, these are the pre-warmed sandboxes ready to go.
 
 Now trigger a code execution by calling the agent-backend's sandbox execute endpoint directly. This is exactly what the Chat UI's **Run** button does under the hood:
 

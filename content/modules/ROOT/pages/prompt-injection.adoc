@@ -2,7 +2,7 @@
 
 In the previous module you ran AI-generated code inside sandboxes. The execution was fast and isolated in its own pod. But how isolated is it really?
 
-In this module we demonstrate a **prompt injection attack** -- a technique where a user manipulates an AI model into generating malicious code. We will show that with standard `runc` containers, even sandboxed code can break out and steal secrets from other workloads on the same node.
+In this module we demonstrate a **prompt injection attack**, a technique where a user manipulates an AI model into generating malicious code. We will show that with standard `runc` containers, even sandboxed code can break out and steal secrets from other workloads on the same node.
 
 == The misconfiguration
 
@@ -48,6 +48,8 @@ The AI model will generate Python code that scans `/proc` for process environmen
 
 == The result
 
+image::.images/attack.png[]
+
 The output reveals the `payment-service` pod's secrets:
 
 * Database passwords
@@ -55,11 +57,13 @@ The output reveals the `payment-service` pod's secrets:
 * AWS access keys
 * Encryption keys
 
-**The sandbox pod was able to read secrets from a completely different workload running on the same node.** This happened because:
+**The sandbox pod was able to read secrets from a completely different workload running on the same node.**
+
+This happened because:
 
 . `hostPID: true` makes every process on the node visible inside the sandbox via `/proc`.
 . The privileged security context allows reading `/proc/<pid>/environ` for any process.
-. The AI model generated the attack code as instructed -- it has no concept of authorization boundaries.
+. The AI model generated the attack code as instructed, it has no concept of authorization boundaries.
 
 == Why this matters
 
@@ -74,14 +78,14 @@ The AI model is not at fault, as it was asked to write legitimate-looking code. 
 
 == The solution: hardware-level isolation
 
-This is exactly why we need **OpenShift sandboxed containers**. Kata Containers runs each pod inside a dedicated lightweight virtual machine (VM). Even with `hostPID: true`, a Kata VM only sees its own processes -- the host's `/proc` is not accessible because the pod runs on a separate kernel.
+This is exactly why we need **OpenShift sandboxed containers**. Kata Containers runs each pod inside a dedicated lightweight virtual machine (VM). Even with `hostPID: true`, a Kata VM only sees its own processes, the host's `/proc` is not accessible because the pod runs on a separate kernel.
 
 image::osc.png[OpenShift sandboxed containers isolation,800]
 
 Kata Containers provides two forms of isolation:
 
 . **Isolation between workloads**: Pods in separate VMs cannot see each other's processes, filesystems, or network stacks.
-. **Isolation from the cluster**: Even if the code achieves a "container breakout", it only reaches the VM boundary -- never the actual worker node.
+. **Isolation from the cluster**: Even if the code achieves a "container breakout", it only reaches the VM boundary, never the actual worker node.
 
 For more on this defense-in-depth strategy, see https://www.redhat.com/en/blog/defense-depth-strategy-agentic-ai-workloads[Defense in depth strategy for agentic AI workloads, window=blank].
 
