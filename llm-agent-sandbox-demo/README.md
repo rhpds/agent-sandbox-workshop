@@ -127,7 +127,7 @@ sandbox:
   kataNamespace: kata-warmpool
 
 agentSandbox:
-  channel: preview-0.9
+  channel: stable
   sandboxImage: quay.io/eesposit/python-runtime-sandbox:latest
   warmPoolReplicas: 2
 ```
