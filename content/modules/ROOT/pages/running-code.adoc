@@ -73,7 +73,7 @@ Now let's ask the model to write some code. Type:
 
 [source,text,role=copypaste]
 ----
-Write Python code that generates a random excuse for being late to a meeting
+Write Python code that generates 5 random excuses for being late to a meeting
 ----
 
 The model will generate a Python code block using `random` to pick from a list of excuses. Notice the **Run** button that appears next to the code block -- this is the sandbox execution feature.
