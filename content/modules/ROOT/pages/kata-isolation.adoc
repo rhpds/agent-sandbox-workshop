@@ -79,13 +79,17 @@ Click **Run** to execute the code.
 
 == The result: attack blocked
 
-This time the output is completely different. The code runs, but it finds **no secrets**. The scan of `/proc` only reveals a handful of processes -- the sandbox's own processes inside the VM:
+image::.images/attack_fail.png[]
+
+This time the output is completely different. The code runs, but it finds **no secrets**.
+
+The scan of `/proc` only reveals a handful of processes, the sandbox's own processes inside the VM:
 
 * No `payment-service` process is visible.
 * No credentials are exposed.
 * The `/proc` filesystem only contains the VM's own processes, not the host node's.
 
-**The same code, the same privileges, the same `hostPID: true` setting -- but the attack fails** because `hostPID` inside a Kata VM only exposes the VM's processes, not the worker node's processes. The hardware isolation boundary prevents the sandbox from reaching any other workload.
+**The same code, the same privileges, the same `hostPID: true` setting, but the attack fails** because `hostPID` inside a Kata VM only exposes the VM's processes, not the worker node's processes. The hardware isolation boundary prevents the sandbox from reaching any other workload.
 
 [IMPORTANT]
 ====

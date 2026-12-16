@@ -48,6 +48,8 @@ The AI model will generate Python code that scans `/proc` for process environmen
 
 == The result
 
+image::.images/attack.png[]
+
 The output reveals the `payment-service` pod's secrets:
 
 * Database passwords
@@ -55,7 +57,9 @@ The output reveals the `payment-service` pod's secrets:
 * AWS access keys
 * Encryption keys
 
-**The sandbox pod was able to read secrets from a completely different workload running on the same node.** This happened because:
+**The sandbox pod was able to read secrets from a completely different workload running on the same node.**
+
+This happened because:
 
 . `hostPID: true` makes every process on the node visible inside the sandbox via `/proc`.
 . The privileged security context allows reading `/proc/<pid>/environ` for any process.
