@@ -1,6 +1,6 @@
 backend:
   namespace: llm-sandbox-demo
-  image: quay.io/eesposit/agent-backend:latest
+  image: quay.io/eesposit/agent-backend:v1.0.0
   warmPoolName: code-sandbox-pool
 
 ui:
@@ -23,5 +23,5 @@ sandbox:
 
 agentSandbox:
   channel: preview-0.9
-  sandboxImage: quay.io/eesposit/python-runtime-sandbox:latest
+  sandboxImage: quay.io/eesposit/python-runtime-sandbox:v1.0.0
   warmPoolReplicas: 2
