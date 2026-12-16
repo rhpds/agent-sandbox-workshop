@@ -1,6 +1,6 @@
 = Isolating sandboxes with OpenShift sandboxed containers
 
-In the previous module we demonstrated how a prompt injection attack can steal secrets from other workloads when sandboxes run with a standard `runc` runtime. Now we will switch the sandbox runtime to `kata` -- running each sandbox inside a dedicated virtual machine -- and prove that the same attack fails.
+In the previous module we demonstrated how a prompt injection attack can steal secrets from other workloads when sandboxes run with a standard `runc` runtime. Now we will switch the sandbox runtime to `kata`, running each sandbox inside a dedicated virtual machine, and prove that the same attack fails.
 
 == How Kata Containers works
 
@@ -11,7 +11,7 @@ image::runc-kata.png[runc vs Kata sandbox comparison,800]
 Kata Containers takes a fundamentally different approach:
 
 * Each pod runs inside its own **lightweight virtual machine (VM)** with a dedicated kernel.
-* The VM provides a **hardware-assisted isolation boundary** -- the pod's processes, filesystem, and network are completely separated from the host.
+* The VM provides a **hardware-assisted isolation boundary**, the pod's processes, filesystem, and network are completely separated from the host.
 * Even if the pod has `hostPID: true` or runs as privileged, it only sees its own VM's processes.
 
 With the `kata` runtime class on Azure, each sandbox pod gets its own Azure VM. This is the strongest isolation boundary available.
@@ -64,7 +64,7 @@ Since `kata` runs each sandbox inside a dedicated VM, you can verify that QEMU v
 oc debug $(oc get nodes -l node-role.kubernetes.io/kata-oc -o name | head -1) -- chroot /host ps aux | grep qemu
 ----
 
-You should see `qemu` processes -- one per sandbox pod. Each one is a real virtual machine providing hardware-level isolation.
+You should see `qemu` processes, one per sandbox pod. Each one is a real virtual machine providing hardware-level isolation.
 
 == Re-run the attack
 
@@ -111,7 +111,7 @@ In this workshop you have seen:
 
 . **Agent Sandbox** provides a Kubernetes-native API for running workloads in isolated sandboxes with instant provisioning via warm pools.
 . **Standard containers (`runc`)** share the host kernel. Misconfigurations like `hostPID` can lead to container breakout and secret theft through prompt injection attacks.
-. **OpenShift sandboxed containers (Kata Containers)** wraps each pod in a dedicated VM, providing a hardware-assisted isolation boundary that prevents these attacks -- even when the same misconfigurations exist.
+. **OpenShift sandboxed containers (Kata Containers)** wraps each pod in a dedicated VM, providing a hardware-assisted isolation boundary that prevents these attacks, even when the same misconfigurations exist.
 . **The switch is transparent**: changing the runtime from `runc` to `kata` requires only a `SandboxTemplate` change. Developers and users see no difference in the API or workflow.
 
 The defense-in-depth lesson is clear: **do not rely solely on container namespaces for isolation when running untrusted or AI-generated code**. Use Kata Containers through OpenShift sandboxed containers to add a hardware-level boundary that contains even privileged workloads.
