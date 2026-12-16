@@ -54,7 +54,7 @@ metadata:
   name: agent-sandbox-operator
   namespace: agent-sandbox-system
 spec:
-  channel: preview-0.9
+  channel: stable
   installPlanApproval: Automatic
   name: agent-sandbox-operator
   source: redhat-operators
