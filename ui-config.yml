@@ -14,4 +14,4 @@ tabs:
   - name: OpenShift Console
     url: '${openshift_console_url}'
   - name: Agent Sandbox Docs
-    url: 'https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.13/html/deploying_red_hat_build_of_agent_sandbox/index'
+    url: 'https://docs.redhat.com/en/documentation/openshift_sandboxed_containers/1.14/get_started-ref_get_started_agent_sandboxes'
